@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayisha & Riyan | Engagement Invitation</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 14px;
+  text-align: center;
+  font-family: Georgia, serif;
+  color: #503a53;
+  background: linear-gradient(145deg,#eee5f2,#d8c4df,#f8edf1);
+}
+
+.page { max-width: 520px; margin: auto; }
+
+.bismillah { font-size: 22px; margin: 12px 0 22px; }
+
+h1 { font-weight: normal; font-size: 27px; margin: 12px 0; }
+
+.subtitle { font-size: 12px; letter-spacing: 2px; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 32px auto 15px;
+  perspective: 1400px;
+}
+
+.invitation-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #59415c44;
+}
+
+.doors {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  z-index: 2;
+  perspective: 1400px;
+}
+
+.door {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  background-image: url("cover.PNG");
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  transition: transform 1.5s cubic-bezier(.7,0,.2,1);
+  backface-visibility: hidden;
+}
+
+.door.left {
+  background-position: left center;
+  transform-origin: left center;
+  border-radius: 8px 0 0 8px;
+}
+
+.door.right {
+  background-position: right center;
+  transform-origin: right center;
+  border-radius: 0 8px 8px 0;
+}
+
+.open .door.left {
+  transform: rotateY(-110deg);
+}
+
+.open .door.right {
+  transform: rotateY(110deg);
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 70px;
+  height: 70px;
+  border: 2px solid #f3dfb4;
+  border-radius: 50%;
+  background: radial-gradient(circle,#a75b78,#713a58);
+  color: #fff4df;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px #3d263d66;
+  transition: opacity .4s;
+}
+
+.open .seal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hint { font-size: 14px; margin: 20px 0 28px; }
+
+.details {
+  margin: 30px auto;
+  padding: 22px 12px;
+  border-top: 1px solid #b99bbd;
+  border-bottom: 1px solid #b99bbd;
+  line-height: 1.8;
+}
+
+.details h2 { font-size: 23px; font-weight: normal; }
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.buttons a, .buttons button {
+  padding: 13px 18px;
+  border: 1px solid #9c789f;
+  border-radius: 28px;
+  background: #795778;
+  color: white;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+footer { font-size: 13px; margin: 30px 0; }
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<h1>You're Cordially Invited</h1>
+<p class="subtitle">TO CELEBRATE A SPECIAL BEGINNING</p>
+
+<div class="stage" id="stage">
+  <img class="invitation-card" src="card.PNG" alt="Engagement invitation">
+
+  <div class="doors">
+    <div class="door left"></div>
+    <div class="door right"></div>
+  </div>
+
+  <button class="seal" id="seal" aria-label="Open invitation">✦</button>
+</div>
+
+<p class="hint" id="hint">Tap the seal to open your invitation</p>
+
+<section class="details">
+  <h2>Mohammed Riyan Shaik</h2>
+  <p>&</p>
+  <h2>Ayisha Sultan Khan</h2>
+  <p>Sunday, 14 March 2027<br>12:00 PM</p>
+  <p>
+    <strong>SMP Marriage Hall</strong><br>
+    Pallavaram-Thuraipakkam Road,<br>
+    Near Vels College Signal,<br>
+    Pallavaram, Chennai.
+  </p>
+</section>
+
+<div class="buttons">
+  <a href="https://www.google.com/maps/search/?api=1&query=SMP+Marriage+Hall+Pallavaram+Chennai" target="_blank">View Venue</a>
+
+  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Engagement%20of%20Ayisha%20%26%20Riyan&dates=20270314T063000Z/20270314T073000Z&location=SMP%20Marriage%20Hall%2C%20Pallavaram%2C%20Chennai" target="_blank">Save the Date</a>
+
+  <button onclick="replay()">Replay Invitation</button>
+</div>
+
+<footer>We look forward to celebrating with you</footer>
+
+</main>
+
+<script>
+const stage = document.getElementById("stage");
+const seal = document.getElementById("seal");
+const hint = document.getElementById("hint");
+
+function openInvitation() {
+  stage.classList.add("open");
+  hint.textContent = "A special invitation, made with love";
+}
+
+function replay() {
+  stage.classList.remove("open");
+  hint.textContent = "Tap the seal to open your invitation";
+}
+
+seal.addEventListener("click", openInvitation);
+</script>
+
+</body>
+</html>
